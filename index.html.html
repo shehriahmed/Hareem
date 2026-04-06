@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hareem Fatima - CBM School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* PROFESSIONAL COMPACT TOGGLE */
+        .lang-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 2px solid #ff6b9d;
+            border-radius: 25px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(196, 69, 105, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .toggle-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            box-shadow: 0 2px 8px rgba(196, 69, 105, 0.3);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+            margin-bottom: 20px;
+            animation: slideDown 1s ease;
+            margin-top: 15px;
+        }
+
+        .school-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            animation: bounce 2s infinite;
+            border: 3px solid #ff6b9d;
+        }
+
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+        }
+
+        .header .student-name {
+            color: #c44569;
+            font-size: 1.8em;
+            font-weight: 600;
+            margin: 10px 0;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .header p {
+            color: #8b5a7c;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease;
+            border-left: 4px solid #ff6b9d;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.25);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+        }
+
+        .card:nth-child(2) .card-icon { background: linear-gradient(135deg, #dfe6e9, #b2bec3); }
+        .card:nth-child(3) .card-icon { background: linear-gradient(135deg, #fab1a0, #e17055); }
+        .card:nth-child(4) .card-icon { background: linear-gradient(135deg, #ffccd5, #ff9a9e); }
+
+        .card h3 {
+            color: #c44569;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .about-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+            text-align: center;
+        }
+
+        .about-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+        }
+
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 4px solid #ff6b9d;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .subjects {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+        }
+
+        .subjects h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+        }
+
+        .subject-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .tag {
+            background: white;
+            color: #c44569;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ff6b9d;
+            cursor: pointer;
+        }
+
+        .tag:hover {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 69, 105, 0.3);
+        }
+
+        /* COMPACT PROFESSIONAL FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #c44569, #ff6b9d);
+            color: white;
+            text-align: center;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.2);
+        }
+
+        .footer p {
+            margin: 3px 0;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8em; }
+            .header .student-name { font-size: 1.5em; }
+            
+            .lang-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 3px;
+            }
+            
+            .toggle-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Professional Toggle -->
+    <div class="lang-toggle" onclick="toggleLanguage()">
+        <button class="toggle-btn active" id="btn-ur">UR</button>
+        <button class="toggle-btn" id="btn-en">EN</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="school-logo">
+                <img src="C:\Users\One-PC\Desktop\Hareem Website\Images\CBM logo.png" alt="School Logo">
+            </div>
+            <h1>Creek High School (CBM)</h1>
+            <div class="student-name">Hareem Fatima</div>
+            <p class="lang-text" data-ur="Class 5 | Bright Student ✨" data-en="Class 5 | Bright Student ✨">Class 5 | Bright Student ✨</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3 class="lang-text" data-ur="My Education" data-en="My Education">My Education</h3>
+                <p class="lang-text" data-ur="Me CBM School me Class 5 ki student hon. Mujhy parhna bohat pasand hai or me hamesha achay marks lati hon." data-en="I am a Class 5 student at CBM School. I love studying and always get good marks.">Me CBM School me Class 5 ki student hon. Mujhy parhna bohat pasand hai or me hamesha achay marks lati hon.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3 class="lang-text" data-ur="My Goals" data-en="My Goals">My Goals</h3>
+                <p class="lang-text" data-ur="Meri khuwahish hai ke me bari hokar Doctor banon or logon ki madad karon. Is liye me mehnat kar rahi hon." data-en="My wish is to become a doctor when I grow up and help people. I am working hard for this.">Meri khuwahish hai ke me bari hokar Doctor banon or logon ki madad karon. Is liye me mehnat kar rahi hon.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3 class="lang-text" data-ur="My Hobbies" data-en="My Hobbies">My Hobbies</h3>
+                <p class="lang-text" data-ur="Mujhy drawing karna, books parhna, or science experiments karna pasand hain. Mujhe naye naye projects banane bhi achay lagtay hain." data-en="I like drawing, reading books, and doing science experiments. I also enjoy making new projects.">Mujhy drawing karna, books parhna, or science experiments karna pasand hain. Mujhe naye naye projects banane bhi achay lagtay hain.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3 class="lang-text" data-ur="Achievements" data-en="Achievements">Achievements</h3>
+                <p class="lang-text" data-ur="Mene class me 1st position hasil ki hai or science fair mein bhi prize jeeta hai. Meri teachers mujhse bohat khush hain." data-en="I achieved first position in class and also won a prize in the science fair. My teachers are very happy with me.">Mene class me 1st position hasil ki hai or science fair mein bhi prize jeeta hai. Meri teachers mujhse bohat khush hain.</p>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section">
+            <h2 class="lang-text" data-ur="About Me 🌟" data-en="About Me 🌟">About Me 🌟</h2>
+
+            <div class="profile-pic">
+                <img src="C:\Users\One-PC\Desktop\Hareem Website\Images\Hareem pic.jpeg" alt="Hareem">
+            </div>
+
+            <p style="font-size: 1em; line-height: 1.7; color: #555;" class="lang-text" data-ur="Assalam-o-Alaikum! Me Hareem Fatima hon. Me CBM School ki Class 5 me parhti hon. Meri umar 10 saal hai. Mujhy school jana bohat pasand hai kyo ke wahan me apne doston ke saath khelti hon aur nae cheezein seekhti hon. Mera favorite subject Science hai. Me apne school or teachers se bohat pyar karti hon. 💜" data-en="Hello! I am Hareem Fatima. I study in Class 5 at CBM School. I am 10 years old. I love going to school because there I play with my friends and learn new things. My favorite subject is Science. I love my school and teachers very much. 💜">
+                Assalam-o-Alaikum! Me Hareem Fatima hon. Me CBM School ki Class 5 me parhti hon.
+                Meri umar 10 saal hai. Mujhy school jana bohat pasand hai kyo ke wahan main apne doston ke
+                saath khelti hon or nae cheezein seekhti hon. Mera favorite subject Science hai.
+                Me apne school aur teachers se bohat pyar karti hon. 💜
+            </p>
+        </div>
+
+        <!-- Subjects -->
+        <div class="subjects">
+            <h2 class="lang-text" data-ur="My Favorite Subjects 📖" data-en="My Favorite Subjects 📖">My Favorite Subjects 📖</h2>
+            <div class="subject-tags">
+                <span class="tag">Science 🔬</span>
+                <span class="tag">Mathematics ➕</span>
+                <span class="tag">English 📝</span>
+                <span class="tag">Urdu 📜</span>
+                <span class="tag">Computer 💻</span>
+                <span class="tag">Art 🎨</span>
+            </div>
+        </div>
+
+        <!-- Compact Footer -->
+        <div class="footer">
+            <p style="font-weight: 600;">🌟 Hareem Fatima - CBM School - Class 5 🌟</p>
+            <p class="lang-text" data-ur="Made with ❤️ for School Assignment" data-en="Made with ❤️ for School Assignment">Made with ❤️ for School Assignment</p>
+            <p style="font-size: 0.8em; opacity: 0.9;">© 2026 All Rights Reserved</p>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLang = 'ur';
+        
+        function toggleLanguage() {
+            const elements = document.querySelectorAll('.lang-text');
+            const btnUr = document.getElementById('btn-ur');
+            const btnEn = document.getElementById('btn-en');
+            
+            if (currentLang === 'ur') {
+                // Switch to English
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-en');
+                });
+                btnUr.classList.remove('active');
+                btnEn.classList.add('active');
+                currentLang = 'en';
+                document.documentElement.lang = 'en';
+            } else {
+                // Switch to Urdu
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-ur');
+                });
+                btnEn.classList.remove('active');
+                btnUr.classList.add('active');
+                currentLang = 'ur';
+                document.documentElement.lang = 'ur';
+            }
+        }
+    </script>
+</body>
+</html>
